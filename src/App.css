@@ -1,0 +1,316 @@
+@import "tailwindcss";
+
+:root {
+  font-family: "Segoe UI Variable Text", "Segoe UI Variable", "Aptos", "Segoe UI", system-ui, sans-serif;
+  color: #573f45;
+  background: transparent;
+  font-synthesis: none;
+  font-kerning: normal;
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+  line-height: 1.45;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { width: 100%; height: 100%; margin: 0; overflow: hidden; background: transparent; }
+button, input, textarea { font: inherit; }
+button { -webkit-tap-highlight-color: transparent; }
+.panel-in h1 {
+  font-family: "Segoe UI Variable Display", "Segoe UI Variable", "Aptos Display", "Segoe UI", system-ui, sans-serif;
+  letter-spacing: -.015em;
+}
+.panel-in button, .panel-in input, .panel-in textarea, .panel-in p {
+  letter-spacing: .005em;
+}
+.circle-icon {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  line-height: 1;
+}
+.circle-icon > svg {
+  display: block;
+}
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-thumb { border-radius: 999px; background: #e7bdaf; }
+.drag-region { -webkit-app-region: drag; }
+.no-drag { -webkit-app-region: no-drag; }
+.paper-noise {
+  background-image:
+    radial-gradient(circle at 16% 18%, rgb(255 255 255 / 70%) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 82% 76%, rgb(123 73 68 / 7%) 0 1px, transparent 1.5px);
+  background-size: 22px 22px, 27px 27px;
+}
+.theme-roli {
+  --notebook-bg: rgb(255 250 241 / 97%);
+  --notebook-tabs: #f4e9df;
+  --notebook-surface: rgb(255 255 255 / 84%);
+  --notebook-note: rgb(255 255 255 / 72%);
+  --notebook-border: #efdcd2;
+  --notebook-accent: #e8a36f;
+  --notebook-dot: rgb(123 73 68 / 7%);
+}
+.theme-rufi {
+  --notebook-bg: rgb(255 241 232 / 97%);
+  --notebook-tabs: #f3d8cc;
+  --notebook-surface: rgb(255 249 245 / 86%);
+  --notebook-note: rgb(255 250 247 / 76%);
+  --notebook-border: #ecc5b4;
+  --notebook-accent: #e98269;
+  --notebook-dot: rgb(155 72 48 / 8%);
+}
+.theme-reli {
+  --notebook-bg: rgb(247 243 255 / 97%);
+  --notebook-tabs: #e8e0f4;
+  --notebook-surface: rgb(253 251 255 / 88%);
+  --notebook-note: rgb(253 251 255 / 78%);
+  --notebook-border: #d9cfeb;
+  --notebook-accent: #a897d4;
+  --notebook-dot: rgb(101 82 117 / 8%);
+}
+.theme-rumi {
+  --notebook-bg: rgb(241 250 244 / 97%);
+  --notebook-tabs: #dceee2;
+  --notebook-surface: rgb(251 255 252 / 88%);
+  --notebook-note: rgb(250 255 252 / 78%);
+  --notebook-border: #cee5d5;
+  --notebook-accent: #7fb793;
+  --notebook-dot: rgb(70 111 82 / 8%);
+}
+.notebook-shell {
+  background-color: var(--notebook-bg) !important;
+  border-color: var(--notebook-border) !important;
+  background-image:
+    radial-gradient(circle at 16% 18%, rgb(255 255 255 / 72%) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 82% 76%, var(--notebook-dot) 0 1px, transparent 1.5px);
+  transition: background-color 220ms ease, border-color 220ms ease;
+}
+.notebook-tabs {
+  background-color: var(--notebook-tabs) !important;
+  transition: background-color 220ms ease;
+}
+.notebook-surface, .notebook-popover {
+  background-color: var(--notebook-surface) !important;
+  border-color: var(--notebook-border) !important;
+  transition: background-color 220ms ease, border-color 220ms ease;
+}
+.notebook-note {
+  background-color: var(--notebook-note) !important;
+  border-color: var(--notebook-border) !important;
+  transition: background-color 220ms ease, border-color 220ms ease, transform 160ms ease;
+}
+.notebook-tab-active {
+  background-color: var(--notebook-surface) !important;
+}
+.theme-choice-active {
+  border-color: white !important;
+  box-shadow: 0 0 0 2px var(--notebook-accent);
+}
+@keyframes pet-breathe {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-3px) scale(1.018, .985); }
+}
+@keyframes pet-shadow {
+  0%, 100% { transform: scaleX(1); opacity: .18; }
+  50% { transform: scaleX(.92); opacity: .12; }
+}
+@keyframes panel-in {
+  from { opacity: 0; transform: translateY(18px) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes roli-blink {
+  0%, 42.5%, 46.5%, 77.5%, 81.5%, 100% { opacity: 0; transform: scaleY(.08); }
+  44%, 45%, 79%, 80% { opacity: 1; transform: scaleY(1); }
+}
+@keyframes rufi-sway {
+  0%, 100% { transform: rotate(0deg); }
+  48% { transform: rotate(0deg); }
+  52% { transform: rotate(.7deg); }
+  56% { transform: rotate(-.45deg); }
+  60% { transform: rotate(0deg); }
+}
+@keyframes rufi-blink {
+  0%, 50%, 54%, 84%, 88%, 100% { opacity: 0; transform: scaleY(.08); }
+  51.5%, 52.5%, 85.5%, 86.5% { opacity: 1; transform: scaleY(1); }
+}
+@keyframes rufi-spark {
+  0%, 62%, 100% { opacity: 0; transform: translateY(3px) scale(.5) rotate(0deg); }
+  68% { opacity: .8; transform: translateY(0) scale(1) rotate(12deg); }
+  74% { opacity: 0; transform: translateY(-7px) scale(.65) rotate(28deg); }
+}
+@keyframes reli-dream {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  45% { transform: translateY(-1px) rotate(-.35deg); }
+  55% { transform: translateY(-1px) rotate(.35deg); }
+}
+@keyframes reli-blink {
+  0%, 39%, 43%, 73%, 77%, 100% { opacity: 0; transform: scaleY(.08); }
+  40.5%, 41.5%, 74.5%, 75.5% { opacity: 1; transform: scaleY(1); }
+}
+@keyframes reli-moon-glow {
+  0%, 100% { opacity: .18; transform: scale(.82); }
+  50% { opacity: .62; transform: scale(1.12); }
+}
+@keyframes reli-dream-star {
+  0%, 58%, 100% { opacity: 0; transform: translateY(3px) scale(.55) rotate(0deg); }
+  66% { opacity: .7; transform: translateY(0) scale(1) rotate(12deg); }
+  75% { opacity: 0; transform: translateY(-6px) scale(.7) rotate(25deg); }
+}
+@keyframes rumi-squish {
+  0%, 100% { transform: scale(1); }
+  45% { transform: translateY(1px) scale(1.012, .988); }
+  55% { transform: translateY(-1px) scale(.992, 1.008); }
+}
+@keyframes rumi-blink {
+  0%, 45.5%, 50.5%, 79.5%, 84.5%, 100% { opacity: 0; transform: scaleY(.08); }
+  47%, 49%, 81%, 83% { opacity: 1; transform: scaleY(1); }
+}
+@keyframes rumi-sprout-glow {
+  0%, 100% { opacity: .12; transform: scale(.8); }
+  50% { opacity: .48; transform: scale(1.08); }
+}
+@keyframes rumi-leaf {
+  0%, 60%, 100% { opacity: 0; transform: translate(0, 0) rotate(-25deg) scale(.65); }
+  67% { opacity: .62; }
+  76% { opacity: 0; transform: translate(-5px, 9px) rotate(18deg) scale(.92); }
+}
+.pet-breathe { animation: pet-breathe 3.8s ease-in-out infinite; transform-origin: 50% 90%; }
+.pet-shadow { animation: pet-shadow 3.8s ease-in-out infinite; }
+.panel-in { animation: panel-in 260ms cubic-bezier(.2,.9,.25,1.08) both; }
+.roli-blink {
+  position: absolute;
+  top: 34%;
+  width: 6.7%;
+  height: 9%;
+  border-bottom: 2px solid #8a4a27;
+  border-radius: 48% 48% 52% 52%;
+  opacity: 0;
+  transform-origin: 50% 100%;
+  animation: roli-blink 7.2s ease-in-out infinite;
+}
+.roli-blink-left {
+  left: 36.9%;
+  background: radial-gradient(circle at 58% 22%, #ffe8ba 0 38%, #f6ce99 100%);
+}
+.roli-blink-right {
+  left: 58.8%;
+  background: radial-gradient(circle at 42% 22%, #fff0c8 0 38%, #f9d9a4 100%);
+}
+.rufi-sway {
+  transform-origin: 50% 88%;
+  animation: rufi-sway 6.4s ease-in-out infinite;
+}
+.rufi-blink {
+  position: absolute;
+  top: 33.45%;
+  width: 5.55%;
+  height: 7.25%;
+  border-bottom: 2px solid #74351e;
+  border-radius: 48% 48% 52% 52%;
+  background: radial-gradient(circle at 50% 18%, #ffc39b 0 38%, #f5a578 100%);
+  opacity: 0;
+  transform-origin: 50% 100%;
+  animation: rufi-blink 8.3s ease-in-out infinite;
+}
+.rufi-blink-left { left: 29.05%; }
+.rufi-blink-right { left: 48.4%; }
+.rufi-spark {
+  position: absolute;
+  color: #ffd272;
+  font-weight: 900;
+  line-height: 1;
+  opacity: 0;
+  filter: drop-shadow(0 0 3px rgb(255 174 83 / 45%));
+  animation: rufi-spark 6.4s ease-in-out infinite;
+}
+.rufi-spark-one { left: 75%; top: 42%; font-size: 12px; }
+.rufi-spark-two { left: 79%; top: 48%; font-size: 10px; animation-delay: .35s; }
+.reli-dream {
+  transform-origin: 50% 91%;
+  animation: reli-dream 6.8s ease-in-out infinite;
+}
+.reli-blink {
+  position: absolute;
+  top: 46.7%;
+  width: 5.8%;
+  height: 7.35%;
+  border-bottom: 2px solid #665275;
+  border-radius: 48% 48% 52% 52%;
+  background: radial-gradient(circle at 50% 18%, #efd8ef 0 38%, #dfbfdf 100%);
+  opacity: 0;
+  transform-origin: 50% 100%;
+  animation: reli-blink 8.8s ease-in-out infinite;
+}
+.reli-blink-left { left: 34.1%; }
+.reli-blink-right { left: 54.05%; }
+.reli-moon-glow {
+  position: absolute;
+  left: 44.5%;
+  top: 32.6%;
+  width: 10%;
+  height: 8%;
+  border-radius: 50%;
+  box-shadow: 0 0 12px 5px rgb(255 241 151 / 52%);
+  opacity: .18;
+  animation: reli-moon-glow 4.6s ease-in-out infinite;
+}
+.reli-dream-star {
+  position: absolute;
+  color: #fff2a6;
+  font-weight: 900;
+  line-height: 1;
+  opacity: 0;
+  text-shadow: 0 0 4px rgb(255 241 151 / 65%);
+  animation: reli-dream-star 7.2s ease-in-out infinite;
+}
+.reli-dream-star-one { left: 77%; top: 30%; font-size: 11px; }
+.reli-dream-star-two { left: 24%; top: 43%; font-size: 13px; animation-delay: .55s; }
+.rumi-squish {
+  transform-origin: 50% 88%;
+  animation: rumi-squish 5.6s ease-in-out infinite;
+}
+.rumi-blink {
+  position: absolute;
+  top: 50.85%;
+  width: 4.65%;
+  height: 5.8%;
+  border-bottom: 2px solid #52683e;
+  border-radius: 48% 48% 52% 52%;
+  background: radial-gradient(circle at 50% 18%, #e5edc7 0 38%, #d2e2b7 100%);
+  opacity: 0;
+  transform-origin: 50% 100%;
+  animation: rumi-blink 9.2s ease-in-out infinite;
+}
+.rumi-blink-left { left: 38.05%; }
+.rumi-blink-right { left: 56.75%; }
+.rumi-sprout-glow {
+  position: absolute;
+  left: 43%;
+  top: 18%;
+  width: 14%;
+  height: 10%;
+  border-radius: 50%;
+  box-shadow: 0 0 12px 4px rgb(181 221 107 / 45%);
+  opacity: .12;
+  animation: rumi-sprout-glow 4.8s ease-in-out infinite;
+}
+.rumi-leaf {
+  position: absolute;
+  width: 7px;
+  height: 4px;
+  border-radius: 100% 0 100% 0;
+  background: #8dc779;
+  opacity: 0;
+  animation: rumi-leaf 7.8s ease-in-out infinite;
+}
+.rumi-leaf-one { left: 26%; top: 38%; }
+.rumi-leaf-two {
+  left: 76%;
+  top: 43%;
+  animation-delay: .65s;
+  animation-direction: reverse;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
